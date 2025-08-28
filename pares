@@ -1,0 +1,31 @@
+def existe_par_suma_fuerza_bruta_optimizada(arreglo, K):
+    n = len(arreglo)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if arreglo[i] + arreglo[j] == K:
+                return True
+            elif arreglo[i] > 0 and arreglo[j] > 0 and arreglo[i] + arreglo[j] > K:
+                break
+    return False
+
+def existe_par_suma_hash_duplicados(arreglo, K):
+    from collections import defaultdict
+    frecuencia = defaultdict(int)
+    for numero in arreglo:
+        frecuencia[numero] += 1
+    for numero in arreglo:
+        complemento = K - numero
+        if complemento in frecuencia:
+            if complemento == numero:
+                if frecuencia[complemento] >= 2:
+                    return True
+            else:
+                return True
+    return False
+
+# Ejemplo de uso
+arreglo = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+K = 11
+
+print(existe_par_suma_fuerza_bruta_optimizada(arreglo, K))  # Devuelve True
+print(existe_par_suma_hash_duplicados(arreglo, K))  # Devuelve True
